@@ -33,16 +33,27 @@ public:
     // Implementar!! 
     // Devuelve la cantidad de aristas
     int numEdges() const {
-        return 0;
+        int counter = 0;
+        for (int i = 0; i < numVertices; i++){
+            for (int j = 0; j < numVertices; j++){
+                if (adjMatrix[i][j] == 1) counter ++;
+            }
+        }
+        return counter;
     }
 
     // Completa esta función
     // Devuelve el in-degree de un vertice
     int inDegree(int u) const {
+        int degree = 0;
         if (u < 0 || u >= numVertices)
             throw std::out_of_range("Vertice fuera de rango");
         else {
+            for (int i = 0; i < numVertices; i++){
+                degree += adjMatrix[i][u];
+            }
         }
+        return degree;
     }
 
     // Completa esta función
@@ -50,6 +61,24 @@ public:
     // En caso de que haya varios nodos que tengan el mayor inDegree,
     // devuelve true si u es uno de ellos
     bool isInfluencer(int u) const  {
+        if (u < 0 || u >= numVertices)
+        throw std::out_of_range("Vertice fuera de rango");
+
+        int case_counter = 0;
+        for (int i = 0; i < numVertices; i ++){
+            case_counter += adjMatrix[i][u];
+        }
+
+        for (int i = 0; i < numVertices; ++i) {
+             int rest_counter = 0;
+            for (int j = 0; j < numVertices; ++j) { 
+                rest_counter += adjMatrix[j][i];
+                if(rest_counter > case_counter) return false;
+            }
+        }
+
+        return true;
+
     }
 };
 
